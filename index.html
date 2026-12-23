@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2F6F7E">
+<meta name="robots" content="noindex,nofollow">
+<title>Бали на НГ: карта и программа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: moodboard-style dashed paper cards on a sand-and-sea ground; hero is a Bali sunset over layered waves; two tabs share one data set. */
+:root{
+  color-scheme:light;
+  --teal:#4C8C8A;
+  --sea:#2F6F7E;
+  --aqua:#9ED8D2;
+  --ink:#3F514F;
+  --cream:#FFF9EC;
+  --paper:#F7EEDC;
+  --sand:#D9C4A7;
+  --lilac:#CBB8D8;
+  --green:#BFD58D;
+  --lemon:#F4DF77;
+  --blush:#EFC9C0;
+  --coral:#EE8F7B;
+  --white:#FFFDF8;
+  --shadow:0 18px 55px rgba(55,73,69,.15);
+  --display:"Fraunces",Georgia,serif;
+  --body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --scallop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12' viewBox='0 0 36 12'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.15' stroke-linecap='round'%3E%3Cpath d='M0 2h36'/%3E%3Cpath d='M1 2c2.8 0 2.8 7 5.6 7s2.8-7 5.6-7 2.8 7 5.6 7 2.8-7 5.6-7 2.8 7 5.6 7 2.8-7 5.6-7'/%3E%3Ccircle cx='6.6' cy='9.1' r='1.1'/%3E%3Ccircle cx='17.8' cy='9.1' r='1.1'/%3E%3Ccircle cx='29' cy='9.1' r='1.1'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 6%,rgba(244,223,119,.3),transparent 30%),
+    radial-gradient(circle at 92% 18%,rgba(158,216,210,.35),transparent 30%),
+    linear-gradient(180deg,#FAF1DF 0%,#F7E9D8 45%,#FFF9EC 100%);
+  background-color:var(--paper);
+  font-family:var(--body);
+  line-height:1.55;
+}
+a{color:var(--sea)}
+button{font:inherit;color:inherit}
+.hidden{display:none!important}
+.page{max-width:1180px;margin:auto}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:26px 16px 0;
+  background:linear-gradient(180deg,#F7B7C8 0%,#F6A98F 38%,#F8D77C 70%,#FBEBB0 100%);
+  isolation:isolate;
+}
+.hero .sun{position:absolute;left:50%;bottom:54px;width:230px;height:230px;margin-left:-115px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF6C8,#FBD66F 60%,#F6B65B);opacity:.9;z-index:-1}
+.hero .bloom{position:absolute;width:120px;height:120px;opacity:.9;z-index:0}
+.hero .b1{left:-24px;top:18px;transform:rotate(-12deg)}
+.hero .b2{right:-18px;top:90px;width:96px;height:96px;transform:rotate(18deg)}
+.hero-card{
+  position:relative;z-index:2;
+  width:min(100%,760px);margin:0 auto 70px;
+  padding:26px 22px 22px;text-align:center;color:#fff;
+  border:2px dashed rgba(255,255,255,.95);border-radius:32px;
+  background:linear-gradient(135deg,rgba(47,111,126,.86),rgba(76,140,138,.78));
+  backdrop-filter:blur(6px);
+  box-shadow:0 25px 70px rgba(47,111,126,.25);
+}
+.kicker{margin:0 0 10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;font-size:.75rem}
+h1,h2,h3{font-family:var(--display);font-weight:400}
+h1{margin:0;font-style:italic;font-size:clamp(2.5rem,10vw,5.6rem);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
+.subtitle{margin:14px 0 0;font-family:var(--display);font-size:clamp(1rem,4vw,1.3rem)}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:78px;width:100%;z-index:1;display:block}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:20;
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  padding:12px 14px;
+  background:rgba(47,111,126,.94);
+  backdrop-filter:blur(8px);
+}
+.tab{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:999px;cursor:pointer;
+  border:2px dashed rgba(255,255,255,.7);background:transparent;color:#fff;
+  font-weight:700;letter-spacing:.04em;
+}
+.tab svg{width:18px;height:18px}
+.tab[aria-selected="true"]{background:var(--cream);color:var(--sea);border-style:solid;border-color:var(--cream)}
+.tab:focus-visible,.chip:focus-visible,.pin:focus-visible,.near:focus-visible,.daychip:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+
+main{padding:22px 14px 60px}
+.section{
+  position:relative;margin:18px 0;padding:22px 18px;
+  border:2px dashed rgba(255,255,255,.94);border-radius:30px;
+  background:rgba(255,253,248,.7);box-shadow:var(--shadow);
+}
+.section::before,.section::after{
+  content:"";position:absolute;left:18px;right:18px;height:12px;pointer-events:none;opacity:.95;
+  background-repeat:repeat-x;background-size:36px 12px;background-image:var(--scallop);
+}
+.section::before{top:5px}
+.section::after{bottom:5px;transform:rotate(180deg)}
+.section-head{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+.badge{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--sea);color:#fff;flex:none;box-shadow:0 8px 22px rgba(47,111,126,.27)}
+.badge svg{width:24px;height:24px}
+h2{margin:0;color:var(--sea);font-size:clamp(1.8rem,6vw,3rem);line-height:1;letter-spacing:-.03em}
+.lead{margin:0 0 14px;max-width:70ch}
+
+/* ---------- recommendations ---------- */
+.recs-layout{display:grid;gap:18px}
+@media(min-width:900px){.recs-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.map-card{position:sticky;top:76px}}
+.map-card{border-radius:24px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.8);box-shadow:var(--shadow)}
+.map-card svg.map{display:block;width:100%;height:auto}
+.map-foot{padding:10px 14px 12px;font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--cream)}
+.map-foot span.k{display:inline-flex;align-items:center;gap:6px}
+.map-foot i{display:inline-block;width:22px;border-top:2px dashed var(--sea)}
+.pin{cursor:pointer}
+.pin circle.ring{fill:none;stroke:#fff;stroke-width:3}
+.pin text{font-family:var(--display);font-style:italic}
+.pin:hover circle.disc,.pin.on circle.disc{stroke:var(--ink);stroke-width:3}
+.pin .num{font-family:var(--body);font-style:normal;font-weight:800;font-size:21px}
+.pin .nm{font-size:26px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(63,81,79,.22);background:rgba(255,253,248,.9);font-size:.88rem;font-weight:650;
+}
+.chip svg{width:16px;height:16px}
+.chip[aria-pressed="true"]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.chip .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.search{width:100%;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(63,81,79,.22);background:#fff;font:inherit;margin:0 0 12px}
+.panel-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.panel-title h3{margin:0;font-size:1.5rem;color:var(--sea)}
+.panel-title small{opacity:.75}
+.cards{display:grid;gap:10px}
+.rec{
+  position:relative;padding:13px 14px 12px 18px;border-radius:20px;background:var(--white);
+  border:1px solid rgba(63,81,79,.1);box-shadow:0 6px 18px rgba(55,73,69,.08);
+}
+.rec::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:6px;border-radius:0 6px 6px 0;background:var(--dc,var(--sand))}
+.rec.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--lemon)}100%{box-shadow:0 6px 18px rgba(55,73,69,.08)}}
+.rec h4{margin:0;font-family:var(--display);font-size:1.18rem;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-family:var(--body);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--paper);color:var(--ink)}
+.tag.plan{background:var(--lemon)}
+.tag.warn{background:var(--blush)}
+.tag.me{background:var(--aqua)}
+.rec .meta{display:flex;gap:6px;align-items:center;font-size:.8rem;opacity:.78;margin:2px 0 4px}
+.rec .meta svg{width:15px;height:15px}
+.rec p{margin:4px 0;font-size:.95rem}
+.rec .friend{font-style:italic}
+.rec .check{font-size:.86rem;padding:8px 10px;border-radius:12px;background:rgba(158,216,210,.28);margin-top:6px}
+.rec .check.bad{background:rgba(239,201,192,.55)}
+.rec .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.86rem;font-weight:650}
+.empty{padding:18px;border-radius:18px;background:var(--cream);text-align:center}
+.note{margin-top:14px;padding:13px 15px;border-left:5px solid var(--lemon);border-radius:0 16px 16px 0;background:rgba(255,249,236,.9);font-size:.9rem}
+
+/* ---------- legs ---------- */
+.legs{margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(63,121,126,.07);border:1px dashed rgba(63,81,79,.3)}
+.legs h6{margin:0 0 6px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sea)}
+.legs table{width:100%;border-collapse:collapse;font-size:.82rem}
+.legs th{text-align:left;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65;padding:2px 6px 4px 0}
+.legs td{padding:3px 6px 3px 0;border-top:1px solid rgba(63,81,79,.1)}
+.legs tfoot td{font-weight:600;border-top:1px solid rgba(63,81,79,.3)}
+.legs .ln{margin:6px 0 0;font-size:.76rem;opacity:.8}
+/* ---------- tides ---------- */
+.tide-wrap{overflow-x:auto;border-radius:20px;background:var(--white);border:1px solid rgba(63,81,79,.12);box-shadow:var(--shadow)}
+table.tide{border-collapse:collapse;width:100%;min-width:860px;font-size:.88rem}
+table.tide th{position:sticky;top:0;background:var(--sea);color:#fff;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:10px 12px}
+table.tide td{padding:9px 12px;border-top:1px solid rgba(63,81,79,.1);vertical-align:top}
+table.tide td.d{font-family:var(--display);font-size:1.2rem;white-space:nowrap}
+table.tide td.d small{display:block;font-family:var(--body);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+table.tide .hi{color:var(--sea);font-weight:700}
+table.tide .lo{color:#a56a3f;font-weight:700}
+table.tide .dec{background:rgba(244,223,119,.25)}
+table.tide tr:nth-child(even) td{background:rgba(247,238,220,.45)}
+/* ---------- tooltip ---------- */
+.tip{position:fixed;z-index:60;width:min(340px,calc(100vw - 20px));pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .16s ease,transform .16s ease}
+.tip.show{opacity:1;transform:none}
+.tip-in{position:relative;padding:14px 16px 12px 20px;border-radius:22px;background:var(--cream);color:var(--ink);border:2px dashed rgba(47,111,126,.55);box-shadow:0 18px 45px rgba(47,111,126,.28)}
+.tip-in::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:6px;border-radius:0 6px 6px 0;background:var(--dc,var(--sand))}
+.tip h4{margin:0 0 2px;font-family:var(--display);font-size:1.25rem;font-weight:600;line-height:1.15;color:var(--sea)}
+.tip .what{margin:0 0 8px;font-size:.88rem;opacity:.85}
+.tip .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tip .quote{margin:0;padding:8px 10px;border-radius:14px;background:rgba(244,223,119,.3);font-style:italic;font-size:.9rem}
+.tip .quote b{display:block;font-style:normal;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);margin-bottom:2px}
+.tip .chk{margin:8px 0 0;padding:8px 10px;border-radius:14px;background:rgba(158,216,210,.3);font-size:.84rem}
+.tip .chk.bad{background:rgba(239,201,192,.55)}
+.tip .go{margin:9px 0 0;font-size:.76rem;opacity:.7;text-align:right}
+@media(hover:none){.tip{display:none}}
+/* ---------- plan ---------- */
+.gls{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.gl{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:999px;background:var(--cream);border:1.5px solid rgba(47,111,126,.35);font-size:.8rem;font-weight:650;text-decoration:none;color:var(--sea)}
+.gl svg{width:14px;height:14px}
+.gl:hover{background:var(--aqua)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px;scrollbar-width:thin}
+.daychip{
+  flex:none;min-width:64px;padding:8px 10px;border-radius:18px;text-decoration:none;text-align:center;
+  background:var(--white);border:1.5px solid rgba(63,81,79,.15);color:var(--ink);line-height:1.15;
+}
+.daychip b{display:block;font-family:var(--display);font-size:1.25rem}
+.daychip span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.daychip i{display:block;height:5px;border-radius:5px;margin-top:6px;background:var(--dc)}
+.days{display:grid;gap:16px}
+.day{
+  position:relative;scroll-margin-top:72px;border-radius:26px;background:var(--white);
+  border:1px solid rgba(63,81,79,.1);box-shadow:0 10px 30px rgba(55,73,69,.1);overflow:hidden;
+}
+.day-head{display:flex;gap:14px;align-items:center;padding:14px 18px;color:var(--ink);background:var(--dc)}
+.day-head.dark{color:#fff}
+.dnum{font-family:var(--display);font-size:2.6rem;line-height:.9;font-style:italic;letter-spacing:-.04em}
+.dmeta{display:flex;flex-direction:column;line-height:1.2}
+.dmeta small{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.dmeta strong{font-family:var(--display);font-weight:500;font-size:1.35rem}
+.day-body{display:grid;gap:14px;padding:16px 18px 18px}
+@media(min-width:820px){.day-body{grid-template-columns:1.25fr 1fr}}
+.col h5{margin:0 0 8px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sea)}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.timeline li{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:start}
+.timeline .t{font-weight:800;font-size:.84rem;color:var(--sea);padding-top:1px}
+.timeline .x{font-size:.95rem}
+.timeline .x a{font-weight:650}
+.nearwrap{display:flex;flex-wrap:wrap;gap:8px}
+.near{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:14px;cursor:pointer;text-align:left;
+  background:var(--cream);border:1.5px solid rgba(63,81,79,.18);font-size:.88rem;font-weight:600;
+}
+.near svg{width:16px;height:16px;flex:none}
+.near.no{border-style:dashed;background:rgba(239,201,192,.45)}
+.callout{margin-top:10px;padding:10px 13px;border-radius:14px;background:rgba(244,223,119,.3);font-size:.88rem}
+.callout.red{background:rgba(239,201,192,.5)}
+.hint{font-size:.84rem;opacity:.8;margin:8px 0 0}
+.footer{margin:26px 0 0;padding:30px 22px;text-align:center;color:#fff;border-radius:30px;background:var(--sea);border:2px dashed rgba(255,255,255,.9)}
+.footer strong{display:block;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.8rem,7vw,3.2rem);line-height:1}
+.footer span{display:block;margin-top:10px;opacity:.92;font-size:.9rem}
+@media(min-width:720px){main{padding:34px 28px 80px}.section{padding:30px 28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rec.flash{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></g></symbol>
+    <symbol id="i-fork" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M5 3v6M17 21V3c-2 1.5-3 4-3 7 0 1.5 1 2.5 3 2.5"/></g></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v2.5M12 3v2.5"/></g></symbol>
+    <symbol id="i-scoop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11a5 5 0 1 1 10 0zM8 11l4 10 4-10"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19c3-5 6-8 10-10"/></g></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8c2.5 0 2.5 3 5 3s2.5-3 5-3 2.5 3 5 3 2.5-3 5-3M2 14c2.5 0 2.5 3 5 3s2.5-3 5-3 2.5 3 5 3 2.5-3 5-3"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></g></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></g></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z"/></g></symbol>
+    <symbol id="i-anchor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M7 11h10M4 14c0 4 3.500 7 8 7s8-3 8-7"/></g></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15.500v-2L13 9V3.500a1.500 1.500 0 0 0-3 0V9L2 13.500v2l8-2V19l-2 1.500V22l4-1 4 1v-1.500L14 19v-5.500z" fill="currentColor"/></symbol>
+    <symbol id="frangi" viewBox="-50 -50 100 100">
+      <g fill="#FFFDF8" stroke="#F3B9AE" stroke-width="1.5">
+        <ellipse cx="0" cy="-22" rx="14" ry="26"/>
+        <ellipse cx="0" cy="-22" rx="14" ry="26" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-22" rx="14" ry="26" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-22" rx="14" ry="26" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-22" rx="14" ry="26" transform="rotate(288)"/>
+      </g>
+      <circle r="8" fill="#F4DF77"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+<header class="hero">
+  <div class="sun"></div>
+  <svg class="bloom b1"><use href="#frangi"/></svg>
+  <svg class="bloom b2"><use href="#frangi"/></svg>
+  <div class="hero-card">
+    <p class="kicker">Вася и Лиза · 30 дек 2026 — 12 янв 2027</p>
+    <h1>Бали на Новый год</h1>
+    <p class="subtitle">Карта советов, программа по дням, приливы и закаты</p>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 78" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 38c100-26 200 26 300 0s200-26 300 0 200 26 300 0 200-26 300 0v40H0z" fill="#9ED8D2" opacity=".75"/>
+    <path d="M0 50c100-24 200 22 300 0s200-24 300 0 200 24 300 0 200-24 300 0v28H0z" fill="#4C8C8A" opacity=".85"/>
+    <path d="M0 62c100-18 200 16 300 0s200-18 300 0 200 18 300 0 200-18 300 0v16H0z" fill="#2F6F7E"/>
+  </svg>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Разделы">
+  <button class="tab" role="tab" id="tab-recs" aria-controls="view-recs" aria-selected="true" data-tab="recs"><svg><use href="#i-map"/></svg>Рекомендации по районам</button>
+  <button class="tab" role="tab" id="tab-plan" aria-controls="view-plan" aria-selected="false" data-tab="plan"><svg><use href="#i-cal"/></svg>Программа по дням</button>
+  <button class="tab" role="tab" id="tab-tides" aria-controls="view-tides" aria-selected="false" data-tab="tides"><svg><use href="#i-wave"/></svg>Приливы и закаты</button>
+</nav>
+
+<main>
+  <!-- ===================== RECOMMENDATIONS ===================== -->
+  <section id="view-recs" class="section" role="tabpanel" aria-labelledby="tab-recs">
+    <div class="section-head"><div class="badge"><svg><use href="#i-map"/></svg></div><h2>Что советует друг</h2></div>
+    <p class="lead">Выбери район на схеме или тему кнопками. У каждого места видно, где оно лежит в нашей программе и что я успела проверить.</p>
+    <div class="recs-layout">
+      <div class="map-card">
+        <svg class="map" id="map" viewBox="0 0 1000 600" role="img" aria-label="Схема Бали с районами"></svg>
+        <div class="map-foot"><span class="k"><i></i> маршрут поездки</span><span class="k">схема без масштаба, расстояния на ней не настоящие</span></div>
+      </div>
+      <div class="recs-panel">
+        <input class="search" id="q" type="search" placeholder="Найти место, например Avli или массаж" aria-label="Поиск по местам">
+        <div class="chips" id="catChips" aria-label="Темы"></div>
+        <div class="panel-title"><h3 id="panelTitle">Все районы</h3><small id="panelCount"></small></div>
+        <div class="cards" id="cards"></div>
+        <div class="note">Места и описания в кавычках — слова друга. Пометка «Я проверила» значит, что я открыла страницу места или мероприятия. Ссылки на Google Maps от друга я вставила как есть, но открыть их сама не могу, поэтому названия водопадов за ними не знаю. У остальных мест ссылка ведёт на поиск по названию.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLAN ===================== -->
+  <section id="view-plan" class="section hidden" role="tabpanel" aria-labelledby="tab-plan">
+    <div class="section-head"><div class="badge"><svg><use href="#i-cal"/></svg></div><h2>Программа по дням</h2></div>
+    <p class="lead">В каждом дне сверху главное из плана, справа запасные идеи из рекомендаций в том же районе. Нажми на идею, и откроется её карточка. Метки с булавкой ведут в Google Maps: это поиск по названию, проверь точку на карте.</p>
+    <div class="strip" id="strip"></div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <!-- ===================== TIDES ===================== -->
+  <section id="view-tides" class="section hidden" role="tabpanel" aria-labelledby="tab-tides">
+    <div class="section-head"><div class="badge"><svg><use href="#i-wave"/></svg></div><h2>Приливы и закаты</h2></div>
+    <p class="lead">Время высокой (В) и низкой (Н) воды в скобках высота в метрах. Закат по Денпасару. Правило для пустых слотов: смотрим на воду и ставим красивый закат или пляж, когда вода подходит.</p>
+    <div class="tide-wrap"><table class="tide" id="tideTable"></table></div>
+    <div class="note">Откуда данные. Приливы взяты с seatemperatu.re по точкам Улувату и Чангу. Для Паданг-Паданг, Пандавы и Санура сайт показывает те же числа, что и для Чангу, а Улувату отличается примерно на 10 минут и на 0,1 м. Мелким рифовым пляжам Букита (Бингин, Меласти, Dreamland, Green Bowl) отдельных таблиц на сайте нет, для них взят Улувату. Гили Траванган посчитан отдельно, там вода ходит меньше. Закат с sunrisesunset.io, на 30–31 декабря данных не было. Часовой пояс на сайте не указан, я приняла местное время Бали. Это модель, не навигационные данные, и они могут отличаться на пару десятков минут.</div>
+    <div class="note">Что говорят источники про пляжи. Для купания на Меласти советуют прилив. На Буките в целом лучше средний прилив, а на отливе до воды идти по рифу. Padang Padang по двум источникам расходится: один называет отлив хорошим для купания, другой пишет про открытый коралл. К основанию храма Танах Лот проходят при отливе. Остальное в таблице моя логика, и она помечена в программе.</div>
+  </section>
+
+  <div class="footer"><strong>Aloha, Bali</strong><span>Данные на 23 декабря 2026. Цены, часы и слоты перед поездкой лучше перепроверить.</span></div>
+</main>
+</div>
+
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+
+<script>
+/* ====================== DATA ====================== */
+const D = {
+  uluwatu:{n:"Улувату и Букит",c:"#EE8F7B",dark:false,x:615,y:520,l:"Улувату"},
+  jimbaran:{n:"Джимбаран",c:"#F4DF77",dark:false,x:560,y:452,l:"Джимбаран"},
+  nusadua:{n:"Нуса Дуа",c:"#9ED8D2",dark:false,x:672,y:464,l:"Нуса Дуа"},
+  canggu:{n:"Чангу и Берави",c:"#CBB8D8",dark:false,x:455,y:388,l:"Чангу, Берави"},
+  ubud:{n:"Убуд",c:"#BFD58D",dark:false,x:548,y:322,l:"Убуд"},
+  sebatu:{n:"Себату и Батур",c:"#4C8C8A",dark:true,x:640,y:255,l:"Себату"},
+  penida:{n:"Нуса Пенида",c:"#EFC9C0",dark:false,x:805,y:478,l:"Пенида"},
+  gili:{n:"Гили",c:"#5FB3C8",dark:true,x:925,y:318,l:"Гили"},
+  unk:{n:"Ссылки от друга",c:"#D9C4A7",dark:false,x:0,y:0,l:""}
+};
+const CATS = {
+  sunset:{n:"Закаты",i:"i-sun"},
+  dinner:{n:"Ужин",i:"i-fork"},
+  breakfast:{n:"Завтрак и кафе",i:"i-cup"},
+  coffee:{n:"Кофе и сладкое",i:"i-scoop"},
+  massage:{n:"Массаж и спа",i:"i-leaf"},
+  beach:{n:"Пляжи",i:"i-wave"},
+  spot:{n:"Места и занятия",i:"i-star"},
+  water:{n:"Водопады",i:"i-drop"},
+  practical:{n:"Практика и покупки",i:"i-map"}
+};
+const gm = (name, area) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((name + " " + area + " Bali").replace(/\s+/g," ").trim());
+
+/* f = слова друга; v = что я проверила; bad = проверка выявила конфликт; src="me" значит, место из моего поиска, а не от друга */
+const R = [
+ // ---- Улувату и Букит: закаты
+ {id:"mana",w:"Ресторан и бар в Улувату",n:"Mana",c:"sunset",d:"uluwatu",f:"Первое место в списке закатов. С 16 до 18 там просто по двум алкогольным напиткам по цене одного и по коктейлям. Все смотрят закат, получается мини-тусовка, потом можно на ужин в Il Salotto.",v:"Я проверила: Pantai Suluban, Pecatu. На странице бара «happy hour» с 16:00 до 18:00 идёт на его фирменных вечерах: пятница (Beer Fridays с гостевыми диджеями), среда (джаз на закате), воскресенье (BBQ). Какие напитки и какая скидка, там не написано, цен нет. 1 января 2027 года пятница.",plan:"1 янв",link:gm("Mana Uluwatu Restaurant Bar","Uluwatu")},
+ {id:"singlefin",w:"Известный бар над океаном, классика для заката",n:"Single Fin",c:"sunset",d:"uluwatu",f:"Классика заката.",link:gm("Single Fin","Uluwatu")},
+ {id:"belowsf",w:"Спуск ниже входа в Single Fin, синие лежаки и вид на закат",n:"Место под Single Fin",c:"sunset",d:"uluwatu",f:"У него пока нет названия: от входа в Single Fin идите чуть вниз до места с синими лежаками.",link:null},
+ {id:"batujaran",w:"Дикое место на скалах для бранча на закате",n:"Happy Sunset Batujaran",c:"sunset",d:"uluwatu",f:"Кайфовое дикое место для бранча на закате: возьмите с собой вино и фрукты.",v:"В карточке Google: 4,7 из 5 на 410 отзывах, Jl. Batu Jaran, Pecatu.",link:"https://maps.app.goo.gl/Y3gbz9hTfMJ6x3Lu7?g_st=ic"},
+ {id:"karangboma",w:"Открытая травяная кромка утёса, вход Rp 10 тыс.",n:"Karang Boma Cliff",c:"sunset",d:"uluwatu",src:"me",f:"",v:"Из моего поиска: открытая травяная кромка утёса, вход IDR 10 тыс., лучше на закате, ограждения нет (Bali Holiday Secrets).",link:"https://www.baliholidaysecrets.com/things-to-do-in-uluwatu/"},
+ // ---- ужин
+ {id:"salotto",w:"Итальянский ресторан",n:"Il Salotto",c:"dinner",d:"uluwatu",f:"Просто топ, итальянский ресторан. В этот и соседний ходили почти каждый день. Топовые устрицы. Потом там же ночная туса. 31 декабря там в целом будет весело.",v:"Я проверила: Jl. Labuansait 10B, Pecatu, открыт ежедневно примерно с 16:00–17:00 до 2–5 утра (часы на сайтах расходятся), по четвергам–субботам вечеринки «Ciao for now» с диджеями. Бронь в WhatsApp +62 822 4751 1374. Устриц и программы на 31 декабря на найденных страницах нет, уточните. 31 декабря у вас White Rock до 03:00: на оба места не успеть, так что это запасной вариант.",plan:"1 янв, ужин",link:gm("Il Salotto","Uluwatu")},
+ {id:"barraca",w:"Итальянский ресторан рядом с Il Salotto",n:"La Barraca",c:"dinner",d:"uluwatu",f:"Соседний с Il Salotto, тоже итальянский.",link:gm("La Barraca","Uluwatu")},
+ {id:"tabo",w:"Мексиканский ресторан с музыкой",n:"Tabo",c:"dinner",d:"uluwatu",f:"Рядом, мексиканский, с музыкой, «типа как левл два».",link:gm("Tabo","Uluwatu")},
+ {id:"malini",w:"Ресторан морепродуктов на утёсе с видом на закат",n:"Malini Uluwatu",c:"dinner",d:"uluwatu",f:"",v:"Уже забронировано: 3 января, 17:30, 2 человека, номер B2MKRMCG.",plan:"3 янв, бронь",link:"https://uk.trip.com/restaurant/indonesia/bali/detail/Malini%20Uluwatu%20-%20SEAFOOD%20%26%20SUNSET-138863128"},
+ {id:"kala",w:"Греческий ресторан, фенси",n:"Kala Uluwatu",c:"dinner",d:"uluwatu",f:"Греческое, фенси.",link:gm("Kala Uluwatu Greek","Uluwatu")},
+ {id:"ama",w:"Ресторан из списка друга",n:"Ama by OURS",c:"dinner",d:"uluwatu",f:"Без пояснений, просто в списке.",link:gm("Ama by OURS","Uluwatu")},
+ {id:"masonry",w:"Красивый ресторан, чуть пафосный",n:"Masonry",c:"dinner",d:"uluwatu",f:"Немного пафосно, но красиво и вкусно.",link:gm("Masonry","Uluwatu")},
+ {id:"teja",w:"Ресторан с видом, фенси",n:"Teja",c:"dinner",d:"uluwatu",f:"Красивый вид и фенси.",link:gm("Teja","Uluwatu")},
+ {id:"avli",w:"Греческий ресторан, по четвергам бьют тарелки",n:"Avli",c:"dinner",d:"uluwatu",f:"Топ греческий ресторан. Нужно прийти в какой-то день (вроде четверг или пятница), когда бьют тарелки: это забавно.",v:"Я проверила: Pecatu, Jl. Labuansait 10. Бьют тарелки на OPA Night по четвергам (NowBali). Открыт 17:00–23:00 пн–чт и до полуночи пт–сб. Бронь через SevenRooms или по телефону +62 812 2663 8787.",bad:"Ваши четверги заняты: 31 декабря это НГ, а 7 января вы на Гили и в Берави. Тарелки не получатся. Поужинать без них можно в понедельник 4 января.",link:"https://www.nowbali.co.id/avli-where-dinners-become-festive-amid-a-greek-yard/"},
+ {id:"fish",w:"Рыбный рынок на берегу с кафе, где жарят выбранную рыбу",n:"Рыбный рынок Джимбарана",c:"dinner",d:"jimbaran",f:"От Улувату около 40 минут на машине. Крутая рыба, все едят на рынке на берегу: можно походить и выбрать кафешку.",link:"https://maps.app.goo.gl/SWTdKH8nV2NtdwQb8?g_st=ic"},
+ // ---- завтрак
+ {id:"bvlgari",w:"Курортный отель на утёсе, завтрак с видом",n:"Завтрак в отеле Bvlgari",c:"breakfast",d:"uluwatu",f:"Дорого, но очень красиво. Друзья завтракали там 31 декабря и кайфовали. Локация топ.",v:"Я проверила: Jalan Goa Lempeh, Uluwatu, телефон +62 361 3001000. Условия завтрака для гостей не из отеля я не нашла: позвоните заранее.",link:"https://www.bulgarihotels.com/en_US/bali/whats-on/article/bali/special-offers/The-perfect-backdrop"},
+ {id:"noorish",w:"Кафе для завтрака",n:"Noorish",c:"breakfast",d:"uluwatu",f:"Завтрак.",link:gm("Noorish","Uluwatu")},
+ {id:"loft",w:"Кафе для завтрака",n:"Loft",c:"breakfast",d:"uluwatu",f:"Завтрак.",link:gm("Loft","Uluwatu")},
+ {id:"ours",w:"Кафе для завтрака",n:"Ours",c:"breakfast",d:"uluwatu",f:"Завтрак.",link:gm("Ours","Uluwatu")},
+ {id:"suka_u",w:"Кафе для завтрака",n:"Suka Espresso",c:"breakfast",d:"uluwatu",f:"Завтрак (в списке друга «Suka»).",v:"Suka Espresso хвалят и в подборке Salt in Our Hair.",link:gm("Suka Espresso","Uluwatu")},
+ {id:"milk",w:"Кафе для завтрака",n:"Milk & Madu",c:"breakfast",d:"uluwatu",f:"Завтрак. Район по контексту списка, адрес проверьте по карте.",link:gm("Milk and Madu","Uluwatu")},
+ {id:"alchemy",w:"Веганское кафе",n:"Alchemy",c:"breakfast",d:"uluwatu",f:"Веганская, но вкусная и красивая.",v:"Я нашла Alchemy Uluwatu: Jl. Pantai Bingin 8, ежедневно 7:30–22:00, полностью растительная кухня без глютена, много сырых блюд. Район подтверждён: Бингин, рядом с Motel Mexicola.",link:gm("Alchemy Uluwatu","Bingin")},
+ // ---- кофе
+ {id:"arabica",w:"Кофейня",n:"100% Arabica",c:"coffee",d:"uluwatu",f:"Кофе.",link:"https://maps.app.goo.gl/D5X1EmpHYPBV3vPr6?g_st=ic"},
+ {id:"drifter",w:"Серф-шоп и кафе в одном месте",n:"Drifter",c:"coffee",d:"uluwatu",f:"Серф-шоп и кофейня в серферском стиле, прикольная атмосфера, качественные серф-вещи.",link:gm("Drifter Surf Shop Cafe","Uluwatu")},
+ {id:"forno",w:"Пекарня с итальянской выпечкой",n:"Forno",c:"coffee",d:"uluwatu",f:"Топовая итальянская выпечка.",link:"https://maps.app.goo.gl/bXKjFUQc4fsjywza8?g_st=ic"},
+ {id:"secrets",w:"Мороженое и молочные коктейли",n:"Secrets",c:"coffee",d:"uluwatu",f:"Самое крутое мороженое и молочные коктейли на острове.",link:"https://maps.app.goo.gl/WRnkCLPH4otJbqcf9?g_st=ic"},
+ // ---- массаж
+ {id:"koala",w:"Спа и массаж",n:"Resting Koala",c:"massage",d:"uluwatu",f:"Фенси массаж, очень хорошо делают, приятное место. Resting Koala в Паданг-Паданге.",v:"Район Паданг-Паданг известен макаками (Лиза их избегает), поэтому при записи спросите, далеко ли салон от пляжевых лестниц.",link:"https://maps.app.goo.gl/EAT99LcKJUsAE2fy7?g_st=ic"},
+ {id:"griya",w:"Массаж ног",n:"Griya Bugar 2",c:"massage",d:"uluwatu",f:"Берите массаж ногами. Странное место, про которое друг рассказывал, далековато, но советует.",link:gm("Griya Bugar 2","Uluwatu")},
+ {id:"foot2",w:"Ещё одно место с массажем ног",n:"Ещё одно место с массажем ног",c:"massage",d:"uluwatu",f:"Тоже делают массаж ногами, но место приличнее.",link:"https://maps.app.goo.gl/LCkD3pVK6dYieeej6?g_st=ic"},
+ // ---- пляжи
+ {id:"padang",w:"Пляж для купания, ранним утром",n:"Паданг-Паданг",c:"beach",d:"uluwatu",f:"Хорошо купаться, но рано.",bad:"Лиза избегает обезьян, а к Паданг-Паданг и Сулубан ведут лестницы, где живут макаки и воруют вещи (Salt in Our Hair). Приходите рано и держите сумки при себе.",link:gm("Padang Padang Beach","Uluwatu")},
+ {id:"dreamland",w:"Пляж на Букит",n:"Дримленд",c:"beach",d:"uluwatu",f:"Понравился.",link:gm("Dreamland Beach","Uluwatu")},
+ {id:"uluwatubeach",w:"Пляж у утёсов Улувату",n:"Пляж Улувату",c:"beach",d:"uluwatu",f:"Понравился.",link:gm("Uluwatu Beach","Uluwatu")},
+ {id:"melasti",w:"Пляж для купания рядом с White Rock",n:"Меласти",c:"beach",d:"uluwatu",f:"Для купания, наверное, лучший, и дорога туда красивая. Рядом клуб, где у вас НГ.",link:gm("Melasti Beach","Ungasan")},
+ {id:"greenbowl",w:"Атмосферный пляж на Букит",n:"Green Bowl",c:"beach",d:"uluwatu",f:"Красивое и антуражное место.",link:gm("Green Bowl Beach","Uluwatu")},
+ {id:"nusadua_b",w:"Пляж в районе Нуса Дуа",n:"Пляж Нуса Дуа",c:"beach",d:"nusadua",f:"Понравился.",link:gm("Nusa Dua Beach","Nusa Dua")},
+ {id:"pandawa",w:"Спокойная вода у известняковых скал, каное напрокат",n:"Каное на пляже Пандава",c:"spot",d:"uluwatu",src:"me",f:"",v:"Из моего поиска: спокойная вода и известняковые скалы, аренда IDR 50–100 тыс., 07:00–18:00, без брони (Bali Holiday Secrets).",link:"https://www.baliholidaysecrets.com/things-to-do-in-uluwatu/"},
+ // ---- места
+ {id:"istana",w:"Звуковая терапия с тибетскими чашами и рейки",n:"The Istana, звуковая терапия",c:"spot",d:"uluwatu",f:"Забавная баня в Улу.",v:"Я проверила: Healing Sound Journey с тибетскими чашами и рейки, каждый вторник в 19:00, Jalan Pantai Suluban, Pecatu. Цена на странице не указана, бронь на сайте или в WhatsApp.",bad:"Это звуковая терапия, а не баня. И вторник у вас один, 5 января, когда вы уже переезжаете в Берави: не вписывается.",link:"https://theistana.com/events/soundhealing-2/"},
+ {id:"hatch",w:"Воскресный рынок ручных вещей, украшений и еды",n:"Hatch Uluwatu Sunday Market",c:"spot",d:"uluwatu",src:"me",f:"",v:"Из моего поиска: ручные вещи, украшения, еда, по воскресеньям с 8:00, Pecatu, вход свободный. 3 января воскресенье.",link:"https://www.baliholidaysecrets.com/things-to-do-in-uluwatu/"},
+ // ---- добавлено позже
+ {id:"ulufish",w:"Рыбная кухня в духе гавайского Paia Fish Market, суши и сашими",n:"Ulu Fish Market",c:"dinner",d:"uluwatu",f:"Вкусная рыба.",v:"Я проверила: Jl. Labuansait 10, Pecatu, и второй филиал на Jl. Pantai Bingin, ежедневно 11:00–23:00. Это кухня с рыбой на гриле, суши и сашими, а не рынок с живой рыбой, как в Джимбаране.",link:gm("Ulu Fish Market","Pecatu Uluwatu")},
+ {id:"myclara",w:"Итальянский ресторан со своим сыроваренным цехом и ручной пастой",n:"My Dear Clara",c:"dinner",d:"uluwatu",f:"Модный итальянский ресторан.",v:"Я проверила: Jl. Labuansait 44, Pecatu, открыт с 17:00 (пн–пт до 23:00, сб–вс до 23:30), уровень цен $$$$. Бронь по телефону +62 821 3444 313, онлайн-бронь на найденных страницах не указана.",link:gm("My Dear Clara","Pecatu Uluwatu")},
+ {id:"motel",w:"Мексиканский ресторан и бар на 350 мест, меню в стиле Baja",n:"Motel Mexicola",c:"dinner",d:"uluwatu",f:"Motel Mexico, напротив Alchemy.",v:"Название у друга без «la», я считаю, что речь о Motel Mexicola Uluwatu: Jl. Pantai Bingin 08, ежедневно с 11:00, тако около 55–65 тыс. IDR. Alchemy стоит на Jl. Pantai Bingin 8, так что «напротив» похоже на правду, но соседство источники прямо не подтверждают.",link:gm("Motel Mexicola Uluwatu","Bingin")},
+ {id:"analog",w:"Кафе на весь день: кофе и коктейли",n:"Analog Uluwatu",c:"coffee",d:"uluwatu",f:"Тут топовые коктейли и кофе, есть вкусный инфьюз.",v:"Это точка по ссылке друга в Google Maps: Analog Uluwatu | All Day Cafe, Jl. Labuansait, Pecatu, 4,6 из 5 на 1 426 отзывах. В карточке открыт с 06:30 до 23:00.",link:"https://maps.app.goo.gl/qx9kJ7BZ5DhgAGPi8?g_st=it"},
+ {id:"copenhagen",w:"Скандинавское кафе: завтрак, кофе",n:"Copenhagen Canggu",c:"breakfast",d:"canggu",f:"Там на завтрак, вкусный кофе. Еда не сильно зашла, но красиво и модно.",v:"Я проверила: Jl. Canggu Padang Linjong 71a, ежедневно 06:00–18:00, 4,5 из 5 на 182 отзывах (Tripadvisor). От Zin Berawa 6,5 км, по карте 10 минут. Copenhagen в Улувату я не нашла, у друга в списке, скорее всего, этот.",link:gm("Copenhagen Cafe","Canggu")},
+ {id:"ripcurl",w:"Магазин серф-одежды Rip Curl",n:"Rip Curl Uluwatu",c:"practical",d:"uluwatu",f:"Магазин, чтобы купить штаны для серфа и не сгореть.",v:"Это точка по ссылке друга в Google Maps: Rip Curl Uluwatu, Jl. Labuansait, Pecatu, 4,7 из 5 на 36 отзывах, открывается в 09:00. В одном отзыве жалуются на небольшой выбор размеров, так что зайдите с утра и до первого урока 5 января.",link:"https://maps.app.goo.gl/DYej54uKiFykjdqM8?g_st=it"},
+ {id:"bambu",w:"Спортзал со свободными весами в Бингине",n:"Bambu Fitness",c:"practical",d:"uluwatu",f:"Тренажёрный зал, «бамбу бали».",v:"Я решила, что это Bambu Fitness Bali: Jl. Pantai Bingin 8, пн–пт 06:30–22:00, сб–вс 06:30–19:00 (часы с агрегатора, проверьте). Разовый вход, цену нашла только как «250k» без валюты и без подтверждения.",link:gm("Bambu Fitness Bali","Bingin")},
+ {id:"unisim",w:"eSIM только с интернетом",n:"eSIM Unisim",c:"practical",d:"unk",f:"Симка с сайта unisim.net.",v:"Я проверила сайт: это eSIM только с интернетом, без номера, звонков и SMS, так что SMS-коды банков на неё не придут. Для Индонезии указаны XL и Smartfren от $1,69 за ГБ и Telkomsel от $2,24 за ГБ, пополнение от $15. Нужен телефон с eSIM (проверка кодом *#06# и строка EID). Ссылка друга ведёт в личный кабинет /account, купить можно в разделе на главной. Купите и поставьте до вылета.",more:[{t:"Купить eSIM на сайте",h:"https://unisim.net/ru#buy-esim"}],link:"https://unisim.net/ru/account"},
+ {id:"kudap",w:"Конюшня: прогулки через рисовые поля и пляж Pig Stone",n:"Kuda P Stables",c:"spot",d:"canggu",f:"Ходит через поля на пляж Pig Stone. Если умеешь ездить, на пляже можно перейти на рысь и галоп.",v:"Я проверила на сайте конюшни: Tabanan (Jl. Langudu, Kediri), пн–сб 9:00–17:00, в воскресенье закрыто. Long Ride около 60–75 минут Rp 850 000 (9:00 или 15:00), Sunset Ride в 17:00 Rp 850 000, на обеих рысь и кентер на пляже. Short Ride около 50 минут Rp 600 000 только шагом, для новичков. Трансфер из Чангу входит в Long и Sunset при двух и более гостях. Вес до 85 кг. Галоп на сайте не упомянут, только рысь и кентер.",more:[{t:"Цены конюшни",h:"https://www.kudapstables.com/prices/"}],link:"https://da.hotels.com/go/indonesia/bali-horseback-riding"},
+ {id:"islandhorse",w:"Прогулки по деревням, храмам и рекам, пляж Йе Гангга",n:"Bali Island Horse",c:"spot",d:"canggu",f:"На пляже Йех Гангга возит по деревням, к храмам, рисовым полям и рекам, с остановкой у пещеры летучих мышей.",v:"По странице Hotels.com: Yeh Gangga Beach, Tabanan, базовая прогулка около 2 часов, есть вечерняя на закате, пн–сб 9:00–18:00, в воскресенье закрыто. Цен на странице нет, сайт конюшни я не открывала.",link:"https://da.hotels.com/go/indonesia/bali-horseback-riding"},
+ {id:"saba",w:"Конные прогулки по чёрному пляжу в заливе Саба, Гианьяр",n:"Bali Horse Riding, залив Саба",c:"spot",d:"ubud",f:"Залив Саба (восток, Гианьяр): бамбук, алан-алан с дикими бананами и ананасами, рисовые и апельсиновые поля, кокосовые плантации. В ясный день видно Агунг и Нуса-Пениду. Можно искупаться с лошадью. Лошади австралийские, гиды подстраивают маршрут.",v:"Hotels.com подтверждает чёрный песок, езду по пляжу и волнам, вид на Нуса-Пениду и Агунг, 20+ лошадей, 9:00–16:00. Про купание с лошадью, ананасы, апельсины и австралийских лошадей на прочитанных мной страницах ничего нет. По странице другого оператора на Saba Beach: 1 час Rp 700 000, 1,5 часа Rp 1 400 000 (онлайн-цены до 31 марта 2027), трансфера нет, от центра Убуда около 40 минут, от Куты около часа.",more:[{t:"Цены другого оператора",h:"https://www.water-sports-bali.com/horse-riding-saba-beach/"}],link:"https://da.hotels.com/go/indonesia/bali-horseback-riding"},
+ // ---- Убуд
+ {id:"yogabarn",w:"Йога-студия в Убуде",n:"Yoga Barn",c:"spot",d:"ubud",f:"Йога.",link:gm("Yoga Barn","Ubud")},
+ {id:"teadragon",w:"Место для убудских мероприятий",n:"Tea Dragon Temple",c:"spot",d:"ubud",f:"Убудские мероприятия.",link:gm("Tea Dragon Temple","Ubud")},
+ {id:"sayuri",w:"Кафе в Убуде",n:"Sayuri",c:"breakfast",d:"ubud",f:"Место в списке друга по Убуду.",link:gm("Sayuri Healing Food","Ubud")},
+ {id:"zest",w:"Кафе в Убуде",n:"Zest",c:"breakfast",d:"ubud",f:"Место в списке друга по Убуду.",link:gm("Zest","Ubud")},
+ {id:"sayan",w:"Ресторан для заката над долиной",n:"The Sayan House",c:"sunset",d:"ubud",f:"Для заката.",link:gm("The Sayan House","Ubud")},
+ {id:"kafe",w:"Кафе в Убуде",n:"Kafe",c:"breakfast",d:"ubud",f:"Место в списке друга по Убуду.",link:gm("Kafe","Ubud")},
+ {id:"suka_ub",w:"Кафе в Убуде",n:"Suka",c:"breakfast",d:"ubud",f:"Место в списке друга по Убуду.",link:gm("Suka","Ubud")},
+ {id:"mudra",w:"Кафе в Убуде",n:"Mudra",c:"breakfast",d:"ubud",f:"Место в списке друга по Убуду.",link:gm("Mudra","Ubud")},
+ {id:"arcadia",w:"Кафе в Убуде",n:"Arcadia",c:"breakfast",d:"ubud",f:"Место в списке друга по Убуду.",link:gm("Arcadia","Ubud")},
+ {id:"putri",w:"Спа, их несколько, идти в первое",n:"Putri Bali Spa",c:"massage",d:"ubud",f:"Идите в первый (их несколько). Лучший массаж, что был на острове, и очень антуражно.",link:gm("Putri Bali Spa","Ubud")},
+ {id:"celuk",w:"Деревня мастеров по серебру",n:"Деревня серебряных мастеров Челук",c:"spot",d:"ubud",f:"Деревня серебряных мастеров.",v:"Это запасной вариант для мастер-класса по серебру: от $33,89, 2 часа (Klook). Лежит между Денпасаром и Убудом.",link:"https://www.klook.com/activity/98176-design-make-your-own-silver-jewelry-celuk-village-bali/"},
+ // ---- Себату / Батур
+ {id:"enduro",w:"Поездка на мотоциклах по лаве у подножия Батура",n:"Эндуро по лаве Батура",c:"spot",d:"sebatu",f:"Друг предлагает скинуть гида: по застывшей лаве вулкана, потом по джунглям, забавно.",v:"Я нашла три тура: mybalitrips (около 4 ч, Rp 1 800 000 за мотоцикл 150 куб. см для новичков или Rp 2 200 000 за 230 куб. см), Balaji (5 ч, страховка и душ включены) и Dirt Bike Bali (7,5 ч с дорогой). Трансфер из Себату ни в одном не назван. По описаниям едут по лаве у подножия и по лесу Кинтамани, на вершину не поднимаются. Ссылку друга Google я открыть не смогла.",more:[{t:"mybalitrips",h:"https://mybalitrips.com/en/bali-enduro-black-lava-kintamani/"},{t:"Balaji",h:"https://lokalee.app/ar/tours/5-hrs-volcano-and-jungle-dirtbike-tour"},{t:"Dirt Bike Bali на Booking",h:"https://www.booking.com/attractions/id/prdqtlzuqyjc-bali-dirt-bike-enduro-at-batur-volcano-and-kintamani-forest.ms.html"}],link:"https://share.google/UmWacEkFCF1q1MKgG"},
+ // ---- водопады
+ {id:"water1",w:"Водопад по ссылке друга",n:"Водопад 1, ссылка от друга",c:"water",d:"unk",f:"Друг советует выбирать не самые известные, а локальные: там кайфово, никого нет, можно хоть головой купаться.",link:"https://maps.app.goo.gl/TejSXYxircS8gopR8?g_st=it"},
+ {id:"water2",w:"Водопад по ссылке друга",n:"Водопад 2, ссылка от друга",c:"water",d:"unk",f:"Тот же совет: локальный, без толпы.",link:"https://maps.app.goo.gl/2aYAzqZHBBLCzQYaA?g_st=it"},
+ {id:"water3",w:"Водопад по ссылке друга",n:"Водопад 3, ссылка от друга",c:"water",d:"unk",f:"Тот же совет: локальный, без толпы.",link:"https://maps.app.goo.gl/Q7ryRGRTHgXM7LXd7?g_st=it"}
+];
+
+/* ====================== ПРОГРАММА ====================== */
+const P = [
+ {date:"30",mon:"дек",wd:"среда",d:"uluwatu",title:"Прилёт на Бали",
+  main:[{t:"03:05",x:"Прилёт в Дубай (EK132 из Москвы). Решить, выходим ли в город: я за то, чтобы остаться в аэропорту."},{t:"09:10",x:"EK398 из Дубая в Денпасар."},{t:"22:35",x:"Посадка на Бали. Паспортный контроль и багаж обычно занимают 45–90 минут, дорога до Bingin Sebelas 45–90 минут (ночью быстрее), так что на месте вы будете около 00:30–01:45. Трансфер заказать заранее и предупредить отель о заселении после полуночи.",g:[["Аэропорт Нгурах-Рай","Ngurah Rai International Airport"],["Bingin Sebelas","Bingin Sebelas Uluwatu"]]}],
+  legs:[["Аэропорт", "Bingin Sebelas", 20.8, 27, 45, 90]],near:["unisim"],note:"Бингин на ближайшие дни ваша база (до 5 января). eSIM Unisim лучше купить и поставить до вылета: это только интернет, без номера и SMS."},
+ {date:"31",mon:"дек",wd:"четверг",d:"uluwatu",title:"Новый год в White Rock",
+  main:[{t:"10:30",x:"Выезд из Бингина около 10:00 (дорога 20–30 минут). Поздний завтрак в отеле Bvlgari, как у друга 31 декабря: дорого, но красиво. Условия для гостей не из отеля я не нашла, позвоните заранее. После ночного рейса можно взять Forno или 100% Arabica рядом.",g:[["Bvlgari Resort Bali","Bvlgari Resort Bali Uluwatu"]]},{t:"14:00",x:"Выезд из Bvlgari около 13:15: дорога 25–40 минут, в день НГ закладывайте до часа. Приезд в White Rock Beach Club на Меласти (ворота 13:00, диджеи до 03:00, фейерверк в полночь). Водителя на возврат заказать заранее: после полуночи до Бингина 45–75 минут.",g:[["White Rock Beach Club","White Rock Beach Club Melasti Ungasan"]]},{t:"15:00",x:"Купание на Меласти около высокой воды: она в 15:14 (2,4 м). Меласти хвалят для купания именно на приливе. Закат в 18:41.",g:["melasti"]}],
+  legs:[["Bingin", "Bvlgari", 6.9, 10, 20, 30], ["Bvlgari", "White Rock", 8.1, 15, 25, 60], ["White Rock", "Bingin (после полуночи)", 11.5, 17, 45, 75]],near:["forno","arabica","salotto"],note:"Завтрак в Bvlgari лучше не позже 11:00: потом нужно успеть отдохнуть до клуба. Друг считает, что 31 декабря весело будет и в Il Salotto (ужин и вечеринка до утра): программу НГ я не нашла, так что это запасной вариант, если с White Rock не сложится."},
+ {date:"1",mon:"янв",wd:"пятница",d:"uluwatu",title:"Лёгкий день: массаж, балиан и закат",
+  main:[{t:"11:00",x:"Поздний бранч в Suka Espresso.",g:["suka_u"]},{t:"после",x:"Массаж в Resting Koala, запишитесь на конкретное время.",g:["koala"]},{t:"днём",x:"Визит к балиану, местному целителю: просите Bingin Sebelas найти и договориться о переводчике. Не нашёлся, переносим сеанс на 10 января в Убуд."},{t:"16:00",x:"Mana, первая точка в списке друга, 5 минут от Бингина. С 16:00 до 18:00 у них happy hour на фирменных вечерах, а 1 января пятница (Beer Fridays с гостевым диджеем). Друг пишет про два алкогольных напитка по цене одного и коктейли, все смотрят закат и получается мини-тусовка; на странице бара напитки, скидка и цены не указаны. Высокая вода в 16:07 (2,3 м), пляжей внизу почти нет, так что сидим на террасе. Закат в 18:41.",g:["mana"]},{t:"19:00",x:"Ужин в Il Salotto (Jl. Labuansait 10B): по словам друга, топовые устрицы, а потом там же ночная вечеринка. Бронь в WhatsApp +62 822 4751 1374; устриц на сайте нет, уточните при брони. Вечеринка у них по четвергам–субботам, но завтра подъём около 04:00, так что после ужина домой.",g:["salotto"]},{t:"21:30",x:"Отбой: завтра выезд в 04:45 на Пениду."}],
+  legs:[["Bingin", "Mana", 1.4, 2, 5, 10], ["Mana", "Il Salotto", 3.8, 5, 10, 20], ["Il Salotto", "Bingin", 2.4, 3, 5, 10]],lnote:"Suka Espresso, Mana и Ulu Fish Market рядом с Бингином. Resting Koala в Паданг-Паданге по словам друга: точку на карте я не нашла, до Бингина около 10–20 минут. Il Salotto на Jl. Labuansait взят по соседней точке, адрес 10B.",near:["belowsf","loft","noorish","motel","alchemy","bambu"],note:"День лёгкий, но завтра подъём около 04:00: один сеанс (массаж или балиан), Mana и ужин, остальное пропускайте."},
+ {date:"2",mon:"янв",wd:"суббота",d:"penida",title:"Нуса Пенида: манты",
+  main:[{t:"04:45",x:"Выезд из Бингина не позже 04:45: сбор в Санур в 06:00, дорога до Санура 55–80 минут. Если тур с подбором из отеля, время выезда будет ещё раньше, уточните у оператора."},{t:"утро",x:"Лодка на Пениду. Нужен тур с пунктом Manta Bay: ваша ссылка на Trip.com про мант не говорит.",href:"https://www.expedia.com/things-to-do/snorkeling-manta-rays-and-land-tour-nusa-penida-all-included.a44999309.activity-details",hl:"пример тура на Expedia, от $82",g:[["Manta Bay","Manta Bay Nusa Penida"]]},{t:"17:30",x:"Тур длится 7–10 часов, вместе с дорогой около 12, а вечером из Санура до Бингина 1 ч 30 мин – 2 ч 30 мин. В Бингин вы вернётесь около 17:00–18:00. Если до 18:15, закат на утёсе Single Fin (1 км от отеля, закат в 18:42): высокая вода в 17:15 (2,2 м), пляжи внизу под водой, поэтому берём утёс и столик. Если позже, закат с террасы Bingin Sebelas. Mana у вас вчера, так что сегодня не едем туда второй раз.",g:[["Single Fin","Single Fin Uluwatu"]]},{t:"19:00",x:"Ужин рядом с отелем без дороги: Ulu Fish Market, филиал на Jl. Pantai Bingin (рыба на гриле, суши, ежедневно 11:00–23:00), или Motel Mexicola на той же улице. День был длинный, поэтому ужин лёгкий и домой.",g:["ulufish","motel"]}],
+  legs:[["Bingin", "Санур, порт", 37.8, 37, 55, 80], ["Санур", "Bingin (вечером)", 34.3, 33, 90, 150], ["Bingin", "Single Fin", 0.9, 2, 5, 10]],lnote:"Тур длится 7–10 часов, всего день около 12 часов.",near:["myclara"],note:"Если манты отменят, едете 4 января, а параплан тогда отменяете или переносите. My Dear Clara (модный итальянский, с 17:00, бронь по телефону) можно взять вместо Ulu Fish Market, если силы останутся."},
+ {date:"3",mon:"янв",wd:"воскресенье",d:"uluwatu",title:"Спа, Malini и Savaya",
+  main:[{t:"утро",x:"Hatch Sunday Market в Печату (по воскресеньям с 8:00, вход свободный), дорога около 5–10 минут; точное место рынка я не проверяла.",g:[["Hatch Uluwatu Sunday Market","Hatch Uluwatu Sunday Market Pecatu"]]},{t:"после",x:"Спа или массаж, например Resting Koala.",g:["koala"]},{t:"14:00",x:"Обед в Ulu Fish Market (Jl. Labuansait 10 или филиал на Jl. Pantai Bingin): рыба на гриле и суши, ежедневно 11:00–23:00.",g:["ulufish"]},{t:"17:30",x:"Ужин в Malini, бронь B2MKRMCG. Выезжайте в 16:45: дорога 15–25 минут, на закате у Улувату пробки. Столик у края только пожелание, напомните на входе.",g:[["Malini Uluwatu","Malini Uluwatu Seafood Sunset Jalan Raya Malini Pecatu"]]},{t:"после",x:"Савая от Malini 30–45 минут. Savaya: двери в 15:00, вход 21+ по паспорту, Early Bird Rp500 000 через Megatix, билет невозвратный, карта без наличных, дресс-код smart casual.",href:"https://www.savaya.com/event-calendar/january-3-2027",hl:"страница события",g:[["Savaya Bali","Savaya Bali Uluwatu"]]}],
+  legs:[["Bingin", "Hatch market", 2.4, 3, 5, 10], ["Bingin", "Malini", 3, 5, 15, 25], ["Malini", "Savaya", 8.5, 16, 30, 45], ["Savaya", "Bingin", 8.9, 14, 25, 40]],near:["dreamland","secrets","griya","analog"],note:"Билет в Savaya невозвратный: покупайте, когда решите точно. Если останется окно днём, Dreamland (без долгих лестниц) лучше всего около 15:00: между отливом 11:21 и приливом 18:36 вода средняя, а на Букит советуют ходить на среднем приливе."},
+ {date:"4",mon:"янв",wd:"понедельник",d:"uluwatu",title:"Параплан и закат",
+  main:[{t:"10:00",x:"Сегодня последний день на Букит, поэтому до параплана купите штаны для серфа и рашгард, чтобы не сгореть на уроках 5 и 8 января: Rip Curl Uluwatu на Jl. Labuansait (по ссылке друга, открывается в 09:00; в одном отзыве жалуются на небольшой выбор размеров, так что идите с утра). Рядом бранч в Analog Uluwatu: по словам друга, топовые коктейли и кофе, есть вкусный инфьюз.",g:["ripcurl","analog"]},{t:"днём",x:"Параплан над утёсами Улувату: $95 по Expedia, тандем, около 15 минут полёта. Слот проверьте на понедельник. База Timbis на другой стороне Букита: из Бингина 40–60 минут, выезжайте за 1 ч 15 мин до слота. После полёта выезжайте не позже 16:00: до Batujaran 45–70 минут. На Trip.com бесплатная отмена до 23:59 накануне.",href:"https://www.expedia.com/things-to-do/bali-paragliding-over-southern-cliff-w-photos-videos.a1008933.activity-details",hl:"Expedia",g:[["База Timbis","Timbis Paragliding Jalan Pura Melang Kelod Kuta Selatan"]]},{t:"17:30",x:"Закат на Happy Sunset Batujaran: дикое место для бранча на закате, друг советует взять вино и фрукты.",g:["batujaran"]},{t:"19:30",x:"Ужин в Avli, в понедельник без тарелок. Бронь через SevenRooms или +62 812 2663 8787. От Batujaran до Avli 15–20 минут, от Avli до Бингина 5–10.",g:[["Avli","Avli Pecatu Jalan Labuansait 10"]]},{t:"после",x:"Сборы: большие сумки уйдут в Берави, на Гили берёте маленькие."}],
+  legs:[["Bingin", "Timbis", 15.2, 22, 40, 60], ["Timbis", "Batujaran", 16.4, 26, 45, 70], ["Batujaran", "Avli", 5.4, 8, 15, 20], ["Avli", "Bingin", 2.4, 3, 5, 10]],lnote:"Точки Batujaran и Avli на карте приблизительные: Nominatim их не нашёл, взяты соседние места. Rip Curl и Analog на Jl. Labuansait, около 5–10 минут от Бингина.",near:["belowsf","salotto","barraca","pandawa","myclara","bambu"],note:"Если ветра не будет и полёт не состоится, запасной вариант без брони — каное на Пандаве и закат на Karang Boma."},
+ {date:"5",mon:"янв",wd:"вторник",d:"canggu",title:"Переезд в Берави и первый урок",
+  main:[{t:"10:00",x:"Выезд из Бингина: дорога 1 ч 30 мин – 2 ч, в Берави около 11:30–12:00. Договоритесь о раннем заселении."},{t:"после",x:"Чек-ин в Zin Berawa, обед рядом.",g:[["Zin Berawa","Zin Berawa Bali"]]},{t:"16:00",x:"Серфинг № 1 с Арьей (@aryasurf_coach): цену и время уточните у него в WhatsApp. Отлив в 14:10, к 16:00 вода начинает прибывать, для новичка это хорошо."},{t:"18:20",x:"Закат на пляже Берави сразу после урока (в 18:43). Вода растёт к высокой в 20:38.",g:[["Пляж Берави","Berawa Beach Canggu"]]},{t:"после",x:"Шопинг в Батубролонге и Берави: Cin Cin, EDITED., KOHEI, Cove Island Essentials, Erika Peña."}],
+  legs:[["Bingin", "Zin Berawa", 31.6, 34, 90, 120], ["Zin", "Пляж Берави", 1, 2, 5, 10], ["Zin", "Батубролонг", 7.7, 13, 25, 40]],near:["istana"],note:"Рыбный рынок Джимбарана перенесён на 11 января, чтобы не ездить туда два раза. Звуковая терапия в Istana по вторникам в 19:00, но сегодня вы уже в Берави."},
+ {date:"6",mon:"янв",wd:"среда",d:"gili",title:"Гили: снорклинг и планктон",
+  main:[{t:"06:00",x:"Выезд из Берави около 06:00: до порта Серангана 50–70 минут, в порту быть за 45–60 минут до лодки. Время сбора уточните у перевозчика.",g:[["Порт Серангана","Serangan Harbour Bali"]]},{t:"08:00–09:00",x:"Быстрая лодка на Гили, в пути 2 ч 15 мин – 3 ч: на острове вы будете между 10:15 и 12:00."},{t:"13:00",x:"Заселение, обед и снорклинг у Гили Траванган около 13:00–15:00: низкая вода была в 05:13 (0,3 м), с 12:25 до 15:00 уровень почти не меняется (1,1–1,2 м). Это мой расчёт по таблице, не правило с сайта."},{t:"17:00",x:"Тур со светящимся планктоном у Гили Мено (из Траванган на Мено идти около 15–30 минут, я не проверяла, выходите в 16:00): AU$30, 3 часа, сбор у The Rabbit Tree Hostel.",href:"https://www.wotif.com/things-to-do/gili-meno-sunset-boat-adventure-with-luminous-plankton.a51912892.activity-details",hl:"страница тура",g:[["The Rabbit Tree Hostel","The Rabbit Tree Hostel Gili Meno"]]},{t:"ночь",x:"Ночёвка на острове, отель без предоплаты."}],
+  legs:[["Zin", "Порт Серанган", 21.9, 31, 50, 70]],lnote:"Дорога на Гили лодкой: 2 ч 15 мин – 3 ч в одну сторону.",near:[],note:"Как добраться с Траванган на Мено к 17:00, я не проверяла. Если лодку отменят, остаётесь в Берави: лошади в Kuda P Stables (Long Ride в 15:00, Rp 850 000, трансфер из Чангу входит для двух и больше человек) и закат в Танах Лот."},
+ {date:"7",mon:"янв",wd:"четверг",d:"gili",title:"Лошади и дорога назад",
+  main:[{t:"утро",x:"Конная прогулка на Гили: утреннее время на выбор по Trip.com.",href:"https://ru.trip.com/things-to-do/detail/115048690",hl:"страница Trip.com"},{t:"день",x:"Лодка в Серанган: в пути 2 ч 15 мин – 3 ч, плюс 50–75 минут от порта до Берави. Чтобы успеть в Танах Лот, лодка должна отойти с Гили не позже 11:00. Расписание обратных рейсов проверьте у перевозчика."},{t:"16:00",x:"Если лодка отошла до 11:00, Танах Лот (из Берави 40–60 минут, обратно после заката 50–80): приезжайте около 16:00, отлив в 15:48 (1,25 м), и к основанию храма можно спуститься (по Bali Holiday Secrets это возможно при отливе). К закату в 18:44 вода поднимется, смотрите с утёсов. Вход IDR 75 000 наличными.",g:[["Tanah Lot","Tanah Lot Temple"]]},{t:"иначе",x:"Если лодка поздняя: закат на пляже Батубролонг или спа.",g:[["Пляж Батубролонг","Batu Bolong Beach Canggu"]]}],
+  legs:[["Серанган", "Zin", 20.1, 30, 50, 75], ["Zin", "Танах Лот", 13.8, 20, 40, 60], ["Танах Лот", "Zin", 13.8, 20, 50, 80]],lnote:"Лодка с Гили: 2 ч 15 мин – 3 ч, она в таблицу не входит.",near:["avli","kudap","islandhorse"],note:"Четверг — день OPA Night в Avli, но вы сегодня на Гили и в Берави: тарелки не получатся."},
+ {date:"8",mon:"янв",wd:"пятница",d:"canggu",title:"Серфинг, серебро и Finns",
+  main:[{t:"07:00–09:00",x:"Серфинг № 2. Отлив в 04:55, к 08:00 вода средняя и растёт к высокой в 11:23: хорошее окно для новичка."},{t:"10:00",x:"Завтрак в Copenhagen Canggu (Jl. Canggu Padang Linjong 71a, 06:00–18:00): друг хвалит кофе и красивую подачу, а еда ему не очень зашла. От Zin Berawa 6,5 км, по карте 10 минут, реально 20–35.",g:["copenhagen"]},{t:"после обеда",x:"Мастер-класс по серебру в Чангу: $37,95, 1,5–3 часа, слоты смотрите на Klook.",href:"https://www.klook.com/activity/122280-silver-jewelry-making-class-in-canggu",hl:"Klook"},{t:"17:30",x:"Finns Beach Club в Берави (от Zin Berawa 5–10 минут), закат в 18:44. Подтвердите с Лизой, тот ли это клуб.",g:[["Finns Beach Club","Finns Beach Club Berawa Canggu"]]}],
+  legs:[["Zin", "Finns", 1, 3, 5, 10], ["Zin", "Copenhagen", 6.5, 10, 20, 35]],lnote:"Адрес мастер-класса по серебру на Klook не указан, дорога до него не посчитана.",near:["celuk"],note:"Челук как запасной вариант по серебру добавит остановку на дороге в Себату 9 января."},
+ {date:"9",mon:"янв",wd:"суббота",d:"sebatu",title:"Переезд в Себату и квадроциклы",
+  main:[{t:"10:00",x:"Выезд из Берави: до базы квадро в Силакаранге около Убуда 1 ч – 1 ч 30 мин, на месте около 11:30."},{t:"12:00–16:00",x:"Квадроциклы Green Bali Adventure, обед включён.",href:"https://ru.trip.com/things-to-do/detail/110584817",hl:"Trip.com",g:[["Green Bali Adventure","Green Bali Adventure quad Bali"]]},{t:"17:00",x:"Из Силакаранга в Себату 45–70 минут: выезд около 16:00. Чек-ин в Kori Villa Sebatu, закат (18:44) смотрите с виллы, ужин и отбой пораньше: завтра утром эндуро.",g:[["Kori Villa Sebatu","Kori Villa Sebatu"]]}],
+  legs:[["Zin", "Силакаранг (квадро)", 25.3, 25, 60, 90], ["Силакаранг", "Kori Villa Sebatu", 22.3, 23, 45, 70]],near:[],note:"Обед входит в квадро, поэтому по дороге через Убуд не останавливаемся. Убудские места из списка друга перенесены на 10 января, когда вы будете в Убуде на гадании."},
+ {date:"10",mon:"янв",wd:"воскресенье",d:"sebatu",title:"Эндуро по Батуру, мелукат, гадание и закат",
+  main:[{t:"утро",x:"Эндуро по чёрной лаве у подножия Батура вместо пешего подъёма в 02:00. Время подбора назовёт организатор. От виллы до Батура 45–60 минут, если организатор не заберёт сам. Лизе нужен вариант для новичков и только лава, Васе подойдёт мотоцикл 150 куб. см.",href:"https://mybalitrips.com/en/bali-enduro-black-lava-kintamani/",hl:"mybalitrips, Rp 1,8 млн с человека",g:[["Лава Батура","Black lava Mount Batur Kintamani"]]},{t:"после",x:"Душ, переодевание, сон."},{t:"14:30",x:"Мелукат в Тирта Эмпул: от виллы 15–20 минут, нужен саронг, часы работы не проверены.",g:[["Pura Tirta Empul","Tirta Empul Temple Tampaksiring"]]},{t:"17:00",x:"Короткий сеанс гадания в Убуде. От Тирта Эмпул до Liyer (Мас) 35–50 минут, выезжайте в 16:00, время согласуйте заранее.",href:"https://wanderlog.com/place/details/2522354/liyer-spirit-house",hl:"Liyer Spirit House",g:[["Liyer Spirit House","Liyer Spirit House Ubud"]]},{t:"18:15",x:"Закат (18:45) и ужин в The Sayan House, как советует друг: от Liyer 15–25 минут. Обратно в Себату вечером 45–60 минут, на вилле около 21:00.",g:[["The Sayan House","The Sayan House Ubud"]]}],
+  legs:[["Kori", "Батур", 26.7, 23, 45, 60], ["Батур", "Kori", 26.7, 23, 45, 60], ["Kori", "Тирта Эмпул", 5, 9, 15, 20], ["Тирта Эмпул", "Liyer (Мас)", 17.6, 15, 35, 50], ["Liyer", "Sayan House", 6.1, 6, 15, 25], ["Sayan House", "Kori", 19.5, 21, 45, 60]],lnote:"Если организатор эндуро заберёт с виллы, две поездки на Батур не ваши.",near:["putri","yogabarn","teadragon","sayuri","zest","kafe","suka_ub","mudra","arcadia","water1","water2","water3"],note:"День длинный: на вершину на мотоциклах не едут, это лава у подножия и лес. Запасной вариант, пеший Батур на Headout, бесплатно отменяется до 7 января. Если не хватит сил, гадание или закат снимайте первыми."},
+ {date:"11",mon:"янв",wd:"понедельник",d:"sebatu",title:"Рафтинг, закат в Джимбаране и вылет",
+  main:[{t:"07:30",x:"Выезд из Себату с вещами и чек-аут утром: до Телага-Ваджа 1 ч – 1 ч 15 мин, уточните у BTR подбор. Рафтинг на Телага-Ваджа (BTR) вместе со сбором и обедом обычно около 4 часов, у BTR я не проверяла; бесплатная отмена до 20:00 9 января.",href:"https://ru.trip.com/things-to-do/detail/44274232",hl:"Trip.com",g:[["Telaga Waja","Telaga Waja River Rafting Karangasem"]]},{t:"14:00",x:"Из Телага-Ваджа едете сразу в Джимбаран, не заезжая в Себату: это 62 км, 1 ч 45 мин – 2 ч 30 мин, на рынке около 16:00–16:30. Это работает, если рафтинг закончится до 14:00."},{t:"17:15",x:"Рыбный рынок Джимбарана из списка друга: ужин на берегу в 17:30–19:30 и закат в 18:45. Отлив в 18:03 (1,1 м), пляж широкий. Часы и цены не проверены.",g:["fish"]},{t:"20:00",x:"Из Джимбарана до аэропорта 20–35 минут: выезд около 20:00, в аэропорту к 21:00–21:30, рейс в 00:30.",g:[["Аэропорт Нгурах-Рай","Ngurah Rai International Airport"]]}],
+  legs:[["Kori", "Телага-Ваджа", 46.1, 43, 60, 75], ["Телага-Ваджа", "Джимбаран", 62, 54, 105, 150], ["Джимбаран", "Аэропорт", 4.9, 12, 20, 35]],lnote:"Из Телага-Ваджа едете сразу в Джимбаран, в Себату не возвращаетесь.",near:["putri","water1","water2","water3","saba"],note:"Первое, что снимаем при усталости, — рафтинг. Вместо него массаж Putri Bali Spa, выезд из Себату в Джимбаран в 14:30. Если рафтинг закончится позже 15:30, ужин сдвинется, а закат вы, скорее всего, встретите в машине."},
+ {date:"12",mon:"янв",wd:"вторник",d:"uluwatu",title:"Вылет домой",
+  main:[{t:"00:30",x:"EK399 из Денпасара в Дубай, дальше домой. В аэропорту с 21:30 11 января."}],legs:[],near:[],note:""}
+];
+
+/* ====================== ХРАНИЛИЩЕ СОСТОЯНИЯ ====================== */
+const S = {tab:"recs",district:"all",cat:"all",q:""};
+const byId = Object.fromEntries(R.map(r=>[r.id,r]));
+const inPlan = {};
+P.forEach(p=>p.near.forEach(id=>{(inPlan[id] = inPlan[id]||[]).push(p.date+" "+p.mon)}));
+const $ = s => document.querySelector(s);
+const ico = (id,cls="") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+/* ====================== КАРТА ====================== */
+function renderMap(){
+  const counts = {}; R.forEach(r=>counts[r.d]=(counts[r.d]||0)+1);
+  const pin = k => { const d=D[k]; if(!d.x) return "";
+    const on = S.district===k ? " on":"";
+    const lab = k==="gili"?{dx:0,dy:50,a:"middle"}:k==="penida"?{dx:0,dy:-34,a:"middle"}:k==="canggu"?{dx:-34,dy:8,a:"end"}:k==="nusadua"?{dx:0,dy:-38,a:"middle"}:k==="jimbaran"?{dx:-34,dy:8,a:"end"}:k==="uluwatu"?{dx:0,dy:56,a:"middle"}:{dx:0,dy:-34,a:"middle"};
+    return `<g class="pin${on}" tabindex="0" role="button" data-d="${k}" aria-label="${esc(d.n)}, мест: ${counts[k]||0}">
+      <circle class="ring" cx="${d.x}" cy="${d.y}" r="31"/>
+      <circle class="disc" cx="${d.x}" cy="${d.y}" r="26" fill="${d.c}"/>
+      <text class="num" x="${d.x}" y="${d.y+7}" text-anchor="middle" fill="${d.dark?'#fff':'#3F514F'}">${counts[k]||"–"}</text>
+      <text class="nm" x="${d.x+lab.dx}" y="${d.y+lab.dy}" text-anchor="${lab.a}">${esc(d.l)}</text></g>`; };
+  $("#map").innerHTML = `
+    <defs>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEFEA"/><stop offset="1" stop-color="#8FD0CF"/></linearGradient>
+      <pattern id="ripple" width="60" height="24" patternUnits="userSpaceOnUse"><path d="M0 6c7.500 0 7.500 6 15 6s7.500-6 15-6 7.500 6 15 6 7.500-6 15-6" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.500"/></pattern>
+    </defs>
+    <rect width="1000" height="600" fill="url(#sea)"/>
+    <rect width="1000" height="600" fill="url(#ripple)"/>
+    <path d="M985 235c-28 28-34 100-14 165h29V235z" fill="#EAD9BC" stroke="#fff" stroke-width="3"/>
+    <text x="990" y="440" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="22" fill="#9a8460" text-anchor="end">Ломбок</text>
+    <path d="M62 262C78 214 170 176 275 180C380 176 470 150 560 162C655 150 765 150 855 172C925 188 952 218 930 246C898 272 822 288 762 300C722 326 700 366 690 398C702 424 722 456 702 502C682 542 624 562 584 534C562 504 576 462 592 432C560 410 520 404 470 398C380 384 262 334 172 324C112 318 54 290 62 262Z" fill="#F4E7C6" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M200 232c90-30 180-22 260-34m60 0c110-26 230-14 330 10" fill="none" stroke="#BFD58D" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="805" cy="478" rx="52" ry="30" fill="#F4E7C6" stroke="#fff" stroke-width="4" transform="rotate(-12 805 478)"/>
+    <g fill="#F4E7C6" stroke="#fff" stroke-width="3"><circle cx="925" cy="318" r="12"/><circle cx="954" cy="332" r="7"/><circle cx="946" cy="298" r="6"/></g>
+    <g style="color:#2F6F7E">
+      <use href="#i-plane" x="578" y="402" width="22" height="22"/>
+      <use href="#i-anchor" x="602" y="378" width="20" height="20"/>
+    </g>
+    <text x="630" y="372" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="20" fill="#2F6F7E">аэропорт, Серанган</text>
+    <path d="M590 424C600 470 610 495 615 520M615 520C560 470 500 420 455 388M455 388C520 382 580 384 612 390M624 384C700 340 820 318 925 318M925 318C840 290 745 262 640 255M640 255C612 320 596 380 590 424" fill="none" stroke="#2F6F7E" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+    ${Object.keys(D).map(pin).join("")}
+    <text x="30" y="560" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="22" fill="#2F6F7E">Бали</text>
+    <text x="30" y="584" font-size="13" fill="#2F6F7E" opacity=".8">число в кружке — мест в рекомендациях, прочерк — пока ничего</text>`;
+  document.querySelectorAll("#map .pin").forEach(g=>{
+    const go=()=>{S.district = (S.district===g.dataset.d)?"all":g.dataset.d; renderAll();};
+    g.addEventListener("click",go);
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+  });
+}
+
+/* ====================== ФИЛЬТРЫ И КАРТОЧКИ ====================== */
+function renderChips(){
+  const total = R.length;
+  let html = `<button class="chip" aria-pressed="${S.cat==='all'}" data-c="all">Все темы</button>`;
+  html += Object.entries(CATS).map(([k,c])=>`<button class="chip" aria-pressed="${S.cat===k}" data-c="${k}">${ico(c.i)}${c.n}</button>`).join("");
+  html += `<span style="flex-basis:100%"></span><button class="chip" aria-pressed="${S.district==='all'}" data-dd="all">Все районы</button>`;
+  html += Object.entries(D).map(([k,d])=>`<button class="chip" aria-pressed="${S.district===k}" data-dd="${k}"><span class="dot" style="background:${d.c}"></span>${esc(d.n)}</button>`).join("");
+  const el=$("#catChips"); el.innerHTML = html;
+  el.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;renderAll();});
+  el.querySelectorAll("[data-dd]").forEach(b=>b.onclick=()=>{S.district=b.dataset.dd;renderAll();});
+}
+function matches(r){
+  if(S.district!=="all" && r.d!==S.district) return false;
+  if(S.cat!=="all" && r.c!==S.cat) return false;
+  if(S.q){ const q=S.q.toLowerCase(); if(!(r.n+" "+(r.f||"")+" "+(r.v||"")+" "+CATS[r.c].n).toLowerCase().includes(q)) return false; }
+  return true;
+}
+function card(r){
+  const d=D[r.d], cat=CATS[r.c];
+  const days = inPlan[r.id]||[];
+  const tags = [];
+  if(r.plan) tags.push(`<span class="tag plan">${esc(r.plan)}</span>`);
+  if(days.length) tags.push(`<span class="tag plan">идея на ${esc(days.join(", "))}</span>`);
+  if(r.bad) tags.push(`<span class="tag warn">есть нюанс</span>`);
+  if(r.src==="me") tags.push(`<span class="tag me">из моего поиска</span>`);
+  const link = (r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${r.more?'Ссылка друга':'Открыть '+(r.link.includes('google.com/maps/search')?'поиск на карте':'ссылку')}</a>` : `<span>ссылки нет, ищите по описанию</span>`) + (r.more||[]).map(m=>`<a href="${esc(m.h)}" target="_blank" rel="noopener">${esc(m.t)}</a>`).join("");
+  return `<article class="rec" id="rec-${r.id}" style="--dc:${d.c}">
+    <h4>${esc(r.n)} ${tags.join(" ")}</h4>
+    <div class="meta">${ico(cat.i)}${cat.n} · ${esc(d.n)}</div>
+    ${r.f?`<p class="friend">${esc(r.f)}</p>`:""}
+    ${r.v?`<div class="check">${esc(r.v)}</div>`:""}
+    ${r.bad?`<div class="check bad">${esc(r.bad)}</div>`:""}
+    <div class="links">${link}</div>
+  </article>`;
+}
+function renderList(){
+  const list = R.filter(matches);
+  $("#panelTitle").textContent = S.district==="all" ? "Все районы" : D[S.district].n;
+  $("#panelCount").textContent = list.length+" "+(list.length%10===1&&list.length%100!==11?"место":(list.length%10>=2&&list.length%10<=4&&(list.length%100<10||list.length%100>=20))?"места":"мест");
+  $("#cards").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Ничего не нашлось. Сбросьте тему или район.</div>`;
+}
+
+/* ====================== ПРОГРАММА ====================== */
+const fmtMin=m=>{const h=Math.floor(m/60),r=m%60;return h?(r?`${h} ч ${r} мин`:`${h} ч`):`${m} мин`;};
+function legsHtml(p){
+  if(!p.legs||!p.legs.length)return "";
+  const lo=p.legs.reduce((a,l)=>a+l[4],0),hi=p.legs.reduce((a,l)=>a+l[5],0),km=p.legs.reduce((a,l)=>a+l[2],0);
+  const rows=p.legs.map(l=>`<tr><td>${esc(l[0])} → ${esc(l[1])}</td><td>${l[2]} км</td><td>${l[3]} мин</td><td><b>${l[4]}–${l[5]} мин</b></td></tr>`).join("");
+  return `<div class="legs"><h6>Дорога по дню</h6><table><thead><tr><th>Участок</th><th>Км</th><th>Карта, без пробок</th><th>Реально</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Итого в машине</td><td>${Math.round(km)} км</td><td></td><td><b>${fmtMin(lo)} – ${fmtMin(hi)}</b></td></tr></tfoot></table>${p.lnote?`<p class="ln">${esc(p.lnote)}</p>`:""}</div>`;
+}
+function renderPlan(){
+  $("#strip").innerHTML = P.map(p=>`<a class="daychip" href="#plan" data-j="${p.date}" style="--dc:${D[p.d].c}"><b>${p.date}</b><span>${p.mon}</span><i></i></a>`).join("");
+  $("#strip").querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.getElementById("day-"+a.dataset.j).scrollIntoView({behavior:"smooth",block:"start"});}));
+  $("#days").innerHTML = P.map(p=>{
+    const d=D[p.d];
+    const gl = m => (m.g||[]).map(e=>{ let t,h; if(typeof e==="string"){const r=byId[e]; t=r.n; h=(r.link&&/maps/.test(r.link))?r.link:gm(r.n,D[r.d].n);} else {t=e[0]; h=gm(e[1],"");} return `<a class="gl" href="${esc(h)}" target="_blank" rel="noopener">${ico("i-pin")}${esc(t)}</a>`;}).join("");
+    const main = p.main.map(m=>`<li><span class="t">${esc(m.t)}</span><span class="x">${esc(m.x)}${m.href?` <a href="${esc(m.href)}" target="_blank" rel="noopener">${esc(m.hl||"ссылка")}</a>`:""}${m.g?`<span class="gls">${gl(m)}</span>`:""}</span></li>`).join("");
+    const near = p.near.length ? `<div class="nearwrap">`+p.near.map(id=>{const r=byId[id];const cat=CATS[r.c];return `<button class="near${r.bad?' no':''}" data-open="${id}">${ico(cat.i)}${esc(r.n)}</button>`}).join("")+`</div>${p.near.some(id=>byId[id].bad)?`<p class="hint">Пунктир значит, что у идеи есть нюанс.</p>`:""}` : `<p class="hint">Рекомендаций друга для этого района на этот день нет.</p>`;
+    return `<article class="day" id="day-${p.date}" style="--dc:${d.c}">
+      <div class="day-head${d.dark?' dark':''}"><div class="dnum">${p.date}</div><div class="dmeta"><small>${p.mon} · ${p.wd} · ${esc(d.n)}</small><strong>${esc(p.title)}</strong></div></div>
+      <div class="day-body">
+        <div class="col"><h5>Главное</h5><ul class="timeline">${main}</ul>${legsHtml(p)}${p.note?`<div class="callout">${esc(p.note)}</div>`:""}</div>
+        <div class="col"><h5>Ещё рядом, из рекомендаций</h5>${near}</div>
+      </div></article>`;}).join("");
+  document.querySelectorAll("[data-open]").forEach(b=>{b.onclick=()=>{hideTip();openRec(b.dataset.open);};b.addEventListener("mouseenter",()=>showTip(b,b.dataset.open));b.addEventListener("mouseleave",hideTip);b.addEventListener("focus",()=>showTip(b,b.dataset.open));b.addEventListener("blur",hideTip);b.setAttribute("aria-describedby","tip");});
+}
+function openRec(id){
+  const r=byId[id]; S.district=r.d; S.cat="all"; S.q=""; $("#q").value="";
+  setTab("recs"); renderAll();
+  setTimeout(()=>{const el=document.getElementById("rec-"+id); if(el){el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");}},60);
+}
+
+/* ====================== ПРИЛИВЫ ====================== */
+const TD = {
+ "30":{m:"дек",sun:"",u:"В 01:41 (2,42) · Н 08:01 (0,58) · В 14:28 (2,46) · Н 20:38 (0,93)",c:"В 01:53 (2,47) · Н 08:11 (0,69) · В 14:44 (2,43) · Н 20:42 (1,11)",g:"",r:"Прилёт вечером, пляжей нет."},
+ "31":{m:"дек",sun:"",u:"В 02:27 (2,14) · Н 08:38 (0,78) · В 15:14 (2,40) · Н 21:42 (1,03)",c:"В 02:39 (2,19) · Н 08:47 (0,88) · В 15:30 (2,42) · Н 21:52 (1,18)",g:"",r:"Меласти: купание около высокой воды 15:14, потом клуб."},
+ "1":{m:"янв",sun:"18:41",u:"В 03:21 (1,86) · Н 09:17 (0,98) · В 16:07 (2,32) · Н 23:01 (1,09)",c:"В 03:34 (1,91) · Н 09:27 (1,07) · В 16:22 (2,40) · Н 23:19 (1,20)",g:"",r:"Mana 16:00–18:00 и закат на террасе: в 16:07 высокая вода, пляжей почти нет."},
+ "2":{m:"янв",sun:"18:42",u:"В 04:41 (1,63) · Н 10:06 (1,16) · В 17:15 (2,24)",c:"В 04:54 (1,69) · Н 10:14 (1,25) · В 17:24 (2,37)",g:"",r:"После Пениды высокая вода 17:15: закат на утёсе Single Fin, не на пляже."},
+ "3":{m:"янв",sun:"18:42",u:"Н 00:40 (1,06) · В 06:55 (1,54) · Н 11:21 (1,31) · В 18:36 (2,21)",c:"Н 00:59 (1,13) · В 07:03 (1,60) · Н 11:21 (1,39) · В 18:34 (2,36)",g:"",r:"Окно для Dreamland около 15:00 на средней воде. Закат у Malini."},
+ "4":{m:"янв",sun:"18:43",u:"Н 02:08 (0,94) · В 08:40 (1,63) · Н 12:59 (1,35) · В 19:50 (2,25)",c:"Н 02:19 (0,99) · В 08:54 (1,68) · Н 12:51 (1,46) · В 19:40 (2,40)",g:"",r:"Закат на скалах Happy Sunset Batujaran, приливы неважны. Запас: каное на Пандаве утром, вода между приливом 08:40 и отливом 12:59."},
+ "5":{m:"янв",sun:"18:43",u:"Н 03:04 (0,79) · В 09:34 (1,76) · Н 14:17 (1,30) · В 20:45 (2,34)",c:"Н 03:11 (0,84) · В 09:50 (1,80) · Н 14:10 (1,43) · В 20:38 (2,47)",g:"",r:"Серфинг в 16:00 на прибывающей воде, потом закат на пляже Берави."},
+ "6":{m:"янв",sun:"18:43",u:"Н 03:44 (0,65) · В 10:11 (1,89) · Н 15:10 (1,20) · В 21:29 (2,44)",c:"Н 03:51 (0,71) · В 10:27 (1,91) · Н 15:05 (1,34) · В 21:25 (2,55)",g:"Н 05:13 (0,31) · В 12:25 (1,18) · Н 14:57 (1,14) · В 21:50 (1,81)",r:"Снорклинг на Гили 13:00–15:00 после лодки, вечером тур с планктоном."},
+ "7":{m:"янв",sun:"18:44",u:"Н 04:17 (0,54) · В 10:41 (2,00) · Н 15:51 (1,10) · В 22:05 (2,54)",c:"Н 04:24 (0,61) · В 10:56 (2,01) · Н 15:48 (1,25) · В 22:06 (2,64)",g:"Н 05:41 (0,27) · В 12:42 (1,19) · Н 15:42 (1,11) · В 22:25 (1,84)",r:"Танах Лот около 16:00, отлив 15:48. Запас: закат на Батубролонге."},
+ "8":{m:"янв",sun:"18:44",u:"Н 04:47 (0,46) · В 11:08 (2,10) · Н 16:27 (1,01) · В 22:38 (2,61)",c:"Н 04:55 (0,53) · В 11:23 (2,10) · Н 16:24 (1,17) · В 22:42 (2,71)",g:"",r:"Урок в 07:00–09:00 на средней растущей воде, вечером Finns и закат."},
+ "9":{m:"янв",sun:"18:44",u:"Н 05:15 (0,41) · В 11:33 (2,19) · Н 17:00 (0,94) · В 23:08 (2,64)",c:"Н 05:23 (0,48) · В 11:49 (2,19) · Н 16:58 (1,11) · В 23:15 (2,74)",g:"",r:"Дорога и квадро, закат с виллы в Себату."},
+ "10":{m:"янв",sun:"18:45",u:"Н 05:41 (0,39) · В 11:58 (2,27) · Н 17:32 (0,90) · В 23:36 (2,64)",c:"Н 05:50 (0,47) · В 12:15 (2,26) · Н 17:31 (1,07) · В 23:46 (2,74)",g:"",r:"Не на побережье: закат в The Sayan House в Убуде."},
+ "11":{m:"янв",sun:"18:45",u:"Н 06:07 (0,40) · В 12:23 (2,34) · Н 18:05 (0,88)",c:"Н 06:15 (0,48) · В 12:42 (2,33) · Н 18:03 (1,06)",g:"",r:"Закат и ужин на берегу в Джимбаране, отлив 18:03. Потом аэропорт."},
+ "12":{m:"янв",sun:"18:45",u:"В 00:04 (2,60) · Н 06:33 (0,44) · В 12:49 (2,40) · Н 18:38 (0,89)",c:"В 00:16 (2,69) · Н 06:39 (0,53) · В 13:08 (2,39) · Н 18:37 (1,07)",g:"",r:"Вылет в 00:30."}
+};
+(function(){
+  const fmt=t=>t.split(" · ").map(x=>{const k=x[0]==="В"?"hi":"lo";return `<span class="${k}">${x.slice(0,7)}</span>${x.slice(7)}`;}).join("<br>");
+  const rows=P.map(p=>{const t=TD[p.date];return `<tr class="${t.m==="дек"?"dec":""}"><td class="d">${p.date}<small>${t.m}</small></td><td>${t.sun||"нет данных"}</td><td>${fmt(t.u)}</td><td>${fmt(t.c)}</td><td>${t.g?fmt(t.g):"–"}</td><td>${esc(t.r)}</td></tr>`;}).join("");
+  $("#tideTable").innerHTML=`<thead><tr><th>Дата</th><th>Закат</th><th>Улувату, Бингин, Меласти</th><th>Чангу, Берави, Танах Лот</th><th>Гили Траванган</th><th>Что поставили</th></tr></thead><tbody>${rows}</tbody>`;
+})();
+
+/* ====================== ПОДСКАЗКА ====================== */
+const tip = document.getElementById("tip");
+let tipTimer = null;
+function tipHtml(r){
+  const d=D[r.d], c=CATS[r.c];
+  const tags=[`<span class="tag">${esc(c.n)}</span>`,`<span class="tag">${esc(d.n)}</span>`];
+  if(r.plan) tags.push(`<span class="tag plan">${esc(r.plan)}</span>`);
+  if(r.bad) tags.push(`<span class="tag warn">есть нюанс</span>`);
+  if(r.src==="me") tags.push(`<span class="tag me">из моего поиска</span>`);
+  return `<div class="tip-in" style="--dc:${d.c}">
+    <h4>${esc(r.n)}</h4>
+    <p class="what">${esc(r.w||c.n)}</p>
+    <div class="tags">${tags.join("")}</div>
+    ${r.f?`<p class="quote"><b>Друг пишет</b>${esc(r.f)}</p>`:""}
+    ${r.v?`<div class="chk">${esc(r.v)}</div>`:""}
+    ${r.bad?`<div class="chk bad">${esc(r.bad)}</div>`:""}
+    <p class="go">Нажми, чтобы открыть карточку</p></div>`;
+}
+function showTip(el,id){
+  clearTimeout(tipTimer);
+  tipTimer=setTimeout(()=>{
+    const r=byId[id]; if(!r) return;
+    tip.innerHTML=tipHtml(r); tip.setAttribute("aria-hidden","false");
+    const b=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, m=10;
+    let left=Math.min(Math.max(m,b.left+b.width/2-tw/2),window.innerWidth-tw-m);
+    let top=b.bottom+10; if(top+th>window.innerHeight-m) top=Math.max(m,b.top-th-10);
+    tip.style.left=left+"px"; tip.style.top=top+"px"; tip.classList.add("show");
+  },110);
+}
+function hideTip(){clearTimeout(tipTimer);tip.classList.remove("show");tip.setAttribute("aria-hidden","true");}
+window.addEventListener("scroll",hideTip,{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip();});
+
+/* ====================== ВКЛАДКИ ====================== */
+function setTab(t,fromHash){
+  S.tab=t;
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===t)));
+  $("#view-recs").classList.toggle("hidden",t!=="recs");
+  $("#view-plan").classList.toggle("hidden",t!=="plan");
+  $("#view-tides").classList.toggle("hidden",t!=="tides");
+  if(!fromHash && location.hash!=="#"+t){ try{history.replaceState(null,"","#"+t);}catch(e){location.hash=t;} }
+}
+function renderAll(){renderMap();renderChips();renderList();}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{setTab(b.dataset.tab);window.scrollTo({top:document.querySelector(".tabs").offsetTop,behavior:"smooth"});}));
+$("#q").addEventListener("input",e=>{S.q=e.target.value.trim();renderList();});
+window.addEventListener("hashchange",()=>{const h=location.hash.replace("#","");if(h==="recs"||h==="plan"||h==="tides")setTab(h,true);});
+
+renderPlan(); renderAll();
+{const h=location.hash.replace("#","");setTab(h==="plan"?"plan":h==="tides"?"tides":"recs",true);}
+</script>
+</body>
+</html>
